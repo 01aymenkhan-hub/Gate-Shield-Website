@@ -187,6 +187,19 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${sora.variable}`}>
       <head>
+        <meta
+          name="google-site-verification"
+          content="xImCa-hI_mJ5VJ1Y3IDGQvA8od42uJwlWCPSIyP4NRc"
+        />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PLJFC4DC"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
+        />
         {jsonLdSchemas.map((schema) => (
           <script
             key={schema['@id']}

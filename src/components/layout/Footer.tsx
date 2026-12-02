@@ -106,11 +106,26 @@ export const Footer: React.FC = () => {
           </div>
 
           <nav className="footer-nav-links" aria-label="Footer Navigation">
-            {navigation.links.map((link) => (
-              <Link key={link.href} href={link.href} className="footer-nav-link">
-                {link.label}
-              </Link>
-            ))}
+            {navigation.links.map((link) => {
+              const resolvedHref = link.href.startsWith('#')
+                ? `/${link.href}`
+                : link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={resolvedHref}
+                  className="footer-nav-link"
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <Link href="/blog" className="footer-nav-link">
+              Blog
+            </Link>
+            <Link href="/case-studies" className="footer-nav-link">
+              Case Studies
+            </Link>
             <Link
               href={navigation.ctaWhatsApp.href}
               target="_blank"

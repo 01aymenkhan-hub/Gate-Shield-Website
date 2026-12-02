@@ -80,11 +80,20 @@ export const Navbar: React.FC = () => {
 
         {/* Center: Glass Pill Navigation Menu */}
         <nav className="navbar-pill-menu" aria-label="Main Navigation">
-          {navigation.links.map((link) => (
-            <Link key={link.href} href={link.href} className="navbar-link">
-              {link.label}
-            </Link>
-          ))}
+          {navigation.links.map((link) => {
+            const resolvedHref = link.href.startsWith('#')
+              ? `/${link.href}`
+              : link.href;
+            return (
+              <Link
+                key={link.href}
+                href={resolvedHref}
+                className="navbar-link"
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right: Currency Selector & CTA Actions */}
@@ -175,16 +184,21 @@ export const Navbar: React.FC = () => {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="navbar-mobile-drawer">
-          {navigation.links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="navbar-link"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navigation.links.map((link) => {
+            const resolvedHref = link.href.startsWith('#')
+              ? `/${link.href}`
+              : link.href;
+            return (
+              <Link
+                key={link.href}
+                href={resolvedHref}
+                className="navbar-link"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
 
           {/* Mobile Currency Picker */}
           <div className="navbar-drawer-currency">

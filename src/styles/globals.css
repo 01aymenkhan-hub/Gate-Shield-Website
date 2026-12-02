@@ -9,6 +9,9 @@
 @import './industries.css';
 @import './cta-footer.css';
 @import './modal.css';
+@import './blog.css';
+@import './case-studies.css';
+@import './admin.css';
 
 *, *::before, *::after {
   box-sizing: border-box;
