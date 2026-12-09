@@ -26,6 +26,9 @@ const HOME_OG_IMAGE_ALT =
 export const metadata: Metadata = {
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
+  alternates: {
+    canonical: 'https://gateshield.pro/',
+  },
   openGraph: {
     type: 'website',
     url: 'https://gateshield.pro/',
