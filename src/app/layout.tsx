@@ -15,9 +15,9 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: 'GateShield — Modern Workplace Visitor & Security Management',
+  title: 'Modern Workplace Visitor & Security Management | GateShield',
   description:
-    'Move beyond paper registers with faster check-ins, QR-code passes, watchlist screening, and organized digital records.',
+    'Simplify visitor management and workplace security with GateShield. Manage visitor check-ins, digital records, QR-based access and workplace entry efficiently',
   icons: {
     icon: [
       { url: '/favicon-32x32.png?v=2', sizes: '32x32', type: 'image/png' },

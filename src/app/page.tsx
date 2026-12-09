@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HeroFold } from '@/components/folds/Fold1Hero/HeroFold';
@@ -13,6 +14,46 @@ import { ContactModalProvider } from '@/components/common/ContactModal';
 import { CurrencyProvider } from '@/components/common/CurrencyProvider';
 import { FloatingContactButtons } from '@/components/common/FloatingContactButtons';
 import { ScrollAnimations } from '@/components/common/ScrollAnimations';
+
+const HOME_TITLE =
+  'Modern Workplace Visitor & Security Management | GateShield';
+const HOME_DESCRIPTION =
+  'Simplify visitor management and workplace security with GateShield. Manage visitor check-ins, digital records, QR-based access and workplace entry efficiently';
+const HOME_OG_IMAGE = 'https://gateshield.pro/images/Home%20Page%20Banner.webp';
+const HOME_OG_IMAGE_ALT =
+  'Smart Visitor and Workplace Security Management System';
+
+export const metadata: Metadata = {
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    url: 'https://gateshield.pro/',
+    siteName: 'GateShield',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [
+      {
+        url: HOME_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: HOME_OG_IMAGE_ALT,
+      },
+    ],
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [
+      {
+        url: HOME_OG_IMAGE,
+        alt: HOME_OG_IMAGE_ALT,
+      },
+    ],
+  },
+};
 
 export default function HomePage() {
   return (

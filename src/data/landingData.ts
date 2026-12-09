@@ -2,9 +2,9 @@ import { LandingPageData } from '@/types/landing';
 
 export const landingData: LandingPageData = {
   meta: {
-    title: 'GateShield — Modern Workplace Visitor & Security Management',
+    title: 'Modern Workplace Visitor & Security Management | GateShield',
     description:
-      'Move beyond paper registers with faster check-ins, QR-code passes, watchlist screening, and organized digital records.',
+      'Simplify visitor management and workplace security with GateShield. Manage visitor check-ins, digital records, QR-based access and workplace entry efficiently',
   },
   navigation: {
     brandName: 'GateShield',
