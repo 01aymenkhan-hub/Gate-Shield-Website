@@ -72,6 +72,17 @@ function getDb(): DatabaseSync {
       inline_cta_title TEXT NOT NULL DEFAULT '',
       inline_cta_description TEXT NOT NULL DEFAULT '',
       faqs_json TEXT NOT NULL DEFAULT '[]',
+      meta_title TEXT NOT NULL DEFAULT '',
+      meta_description TEXT NOT NULL DEFAULT '',
+      canonical_url TEXT NOT NULL DEFAULT '',
+      robots_tag TEXT NOT NULL DEFAULT 'index, follow',
+      og_title TEXT NOT NULL DEFAULT '',
+      og_description TEXT NOT NULL DEFAULT '',
+      og_image TEXT NOT NULL DEFAULT '',
+      og_image_alt TEXT NOT NULL DEFAULT '',
+      og_type TEXT NOT NULL DEFAULT 'article',
+      og_url TEXT NOT NULL DEFAULT '',
+      article_schema_json TEXT NOT NULL DEFAULT '',
       status TEXT NOT NULL DEFAULT 'published',
       published_at TEXT NOT NULL,
       updated_at TEXT NOT NULL,
@@ -120,9 +131,37 @@ function getDb(): DatabaseSync {
       ON case_studies (status, is_featured DESC, published_at DESC);
   `);
 
+  migrateBlogSeoColumnsIfNeeded(db);
   globalForCmsDb.__gateshieldCmsDb = { db, dbPath: targetPath };
   seedInitialDataIfNeeded(db);
   return db;
+}
+
+function migrateBlogSeoColumnsIfNeeded(db: DatabaseSync): void {
+  const cols = db
+    .prepare('PRAGMA table_info(blog_posts)')
+    .all() as { name?: string }[];
+  const existingNames = new Set(cols.map((c) => String(c.name || '')));
+
+  const migrations: [string, string][] = [
+    ['meta_title', "TEXT NOT NULL DEFAULT ''"],
+    ['meta_description', "TEXT NOT NULL DEFAULT ''"],
+    ['canonical_url', "TEXT NOT NULL DEFAULT ''"],
+    ['robots_tag', "TEXT NOT NULL DEFAULT 'index, follow'"],
+    ['og_title', "TEXT NOT NULL DEFAULT ''"],
+    ['og_description', "TEXT NOT NULL DEFAULT ''"],
+    ['og_image', "TEXT NOT NULL DEFAULT ''"],
+    ['og_image_alt', "TEXT NOT NULL DEFAULT ''"],
+    ['og_type', "TEXT NOT NULL DEFAULT 'article'"],
+    ['og_url', "TEXT NOT NULL DEFAULT ''"],
+    ['article_schema_json', "TEXT NOT NULL DEFAULT ''"],
+  ];
+
+  for (const [colName, colDef] of migrations) {
+    if (!existingNames.has(colName)) {
+      db.exec(`ALTER TABLE blog_posts ADD COLUMN ${colName} ${colDef};`);
+    }
+  }
 }
 
 function seedInitialDataIfNeeded(db: DatabaseSync): void {
@@ -177,6 +216,17 @@ function rowToBlogPost(row: Record<string, unknown>): BlogPost {
     inlineCtaTitle: String(row.inline_cta_title ?? ''),
     inlineCtaDescription: String(row.inline_cta_description ?? ''),
     faqs: parseJsonSafe(row.faqs_json, []),
+    metaTitle: String(row.meta_title ?? ''),
+    metaDescription: String(row.meta_description ?? ''),
+    canonicalUrl: String(row.canonical_url ?? ''),
+    robotsTag: String(row.robots_tag || 'index, follow'),
+    ogTitle: String(row.og_title ?? ''),
+    ogDescription: String(row.og_description ?? ''),
+    ogImage: String(row.og_image ?? ''),
+    ogImageAlt: String(row.og_image_alt ?? ''),
+    ogType: String(row.og_type || 'article'),
+    ogUrl: String(row.og_url ?? ''),
+    articleSchemaJson: String(row.article_schema_json ?? ''),
     status: (row.status === 'draft' ? 'draft' : 'published') as PublishStatus,
     publishedAt: String(row.published_at),
     updatedAt: String(row.updated_at),
@@ -269,8 +319,10 @@ function insertBlogInternal(db: DatabaseSync, input: BlogPostInput): BlogPost {
         slug, title, subtitle, excerpt, category,
         cover_image, cover_image_alt, author_name, author_role, author_bio,
         read_time, key_facts_json, content_html, inline_cta_title, inline_cta_description,
-        faqs_json, status, published_at, updated_at, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        faqs_json, meta_title, meta_description, canonical_url, robots_tag,
+        og_title, og_description, og_image, og_image_alt, og_type, og_url, article_schema_json,
+        status, published_at, updated_at, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       slug,
@@ -289,6 +341,17 @@ function insertBlogInternal(db: DatabaseSync, input: BlogPostInput): BlogPost {
       (input.inlineCtaTitle || '').trim(),
       (input.inlineCtaDescription || '').trim(),
       JSON.stringify(input.faqs || []),
+      (input.metaTitle || '').trim(),
+      (input.metaDescription || '').trim(),
+      (input.canonicalUrl || '').trim(),
+      (input.robotsTag || 'index, follow').trim(),
+      (input.ogTitle || '').trim(),
+      (input.ogDescription || '').trim(),
+      (input.ogImage || '').trim(),
+      (input.ogImageAlt || '').trim(),
+      (input.ogType || 'article').trim(),
+      (input.ogUrl || '').trim(),
+      (input.articleSchemaJson || '').trim(),
       input.status === 'draft' ? 'draft' : 'published',
       publishedAt,
       nowIso,
@@ -466,7 +529,9 @@ export function updateBlogPost(
       slug = ?, title = ?, subtitle = ?, excerpt = ?, category = ?,
       cover_image = ?, cover_image_alt = ?, author_name = ?, author_role = ?, author_bio = ?,
       read_time = ?, key_facts_json = ?, content_html = ?, inline_cta_title = ?, inline_cta_description = ?,
-      faqs_json = ?, status = ?, published_at = ?, updated_at = ?
+      faqs_json = ?, meta_title = ?, meta_description = ?, canonical_url = ?, robots_tag = ?,
+      og_title = ?, og_description = ?, og_image = ?, og_image_alt = ?, og_type = ?, og_url = ?,
+      article_schema_json = ?, status = ?, published_at = ?, updated_at = ?
     WHERE id = ?`
   ).run(
     slug,
@@ -485,6 +550,17 @@ export function updateBlogPost(
     (input.inlineCtaTitle || '').trim(),
     (input.inlineCtaDescription || '').trim(),
     JSON.stringify(input.faqs || []),
+    (input.metaTitle || '').trim(),
+    (input.metaDescription || '').trim(),
+    (input.canonicalUrl || '').trim(),
+    (input.robotsTag || 'index, follow').trim(),
+    (input.ogTitle || '').trim(),
+    (input.ogDescription || '').trim(),
+    (input.ogImage || '').trim(),
+    (input.ogImageAlt || '').trim(),
+    (input.ogType || 'article').trim(),
+    (input.ogUrl || '').trim(),
+    (input.articleSchemaJson || '').trim(),
     input.status === 'draft' ? 'draft' : 'published',
     publishedAt,
     nowIso,

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
+import { normalizeArticleSchemaInput } from '@/lib/blogSeoUtils';
 import {
   deleteBlogPost,
   getBlogPostById,
@@ -42,9 +43,12 @@ export async function PUT(
     return NextResponse.json({ error: 'Invalid ID' }, { status: 400 });
   }
 
-  let body: Partial<BlogPostInput> | null = null;
+  let body: (Partial<BlogPostInput> & { articleSchema?: unknown }) | null =
+    null;
   try {
-    body = (await request.json()) as Partial<BlogPostInput>;
+    body = (await request.json()) as Partial<BlogPostInput> & {
+      articleSchema?: unknown;
+    };
   } catch {
     return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 400 });
   }
@@ -54,6 +58,13 @@ export async function PUT(
       { error: 'Blog title is required.' },
       { status: 400 }
     );
+  }
+
+  const schemaCheck = normalizeArticleSchemaInput(
+    body.articleSchemaJson ?? body.articleSchema
+  );
+  if (!schemaCheck.ok) {
+    return NextResponse.json({ error: schemaCheck.error }, { status: 400 });
   }
 
   const post = updateBlogPost(numericId, {
@@ -82,8 +93,21 @@ export async function PUT(
           }))
           .filter((f) => f.question && f.answer)
       : [],
+    metaTitle: String(body.metaTitle || ''),
+    metaDescription: String(body.metaDescription || ''),
+    canonicalUrl: String(body.canonicalUrl || ''),
+    robotsTag: String(body.robotsTag || 'index, follow'),
+    ogTitle: String(body.ogTitle || ''),
+    ogDescription: String(body.ogDescription || ''),
+    ogImage: String(body.ogImage || ''),
+    ogImageAlt: String(body.ogImageAlt || ''),
+    ogType: String(body.ogType || 'article'),
+    ogUrl: String(body.ogUrl || ''),
+    articleSchemaJson: schemaCheck.json,
     status: body.status === 'draft' ? 'draft' : 'published',
-    publishedAt: String(body.publishedAt || new Date().toISOString().slice(0, 10)),
+    publishedAt: String(
+      body.publishedAt || new Date().toISOString().slice(0, 10)
+    ),
   });
 
   if (!post) {

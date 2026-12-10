@@ -5,7 +5,21 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface BlogPost {
+export interface BlogSeoFields {
+  metaTitle: string;
+  metaDescription: string;
+  canonicalUrl: string;
+  robotsTag: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+  ogImageAlt: string;
+  ogType: string;
+  ogUrl: string;
+  articleSchemaJson: string;
+}
+
+export interface BlogPost extends BlogSeoFields {
   id: number;
   slug: string;
   title: string;
@@ -29,7 +43,11 @@ export interface BlogPost {
   createdAt: string;
 }
 
-export type BlogPostInput = Omit<BlogPost, 'id' | 'createdAt' | 'updatedAt'>;
+export type BlogPostInput = Omit<
+  BlogPost,
+  'id' | 'createdAt' | 'updatedAt' | keyof BlogSeoFields
+> &
+  Partial<BlogSeoFields>;
 
 export interface CaseStudyStat {
   value: string;

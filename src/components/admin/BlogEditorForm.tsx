@@ -7,6 +7,7 @@ import {
   ImagePlus,
   Plus,
   Save,
+  Sparkles,
   Trash2,
 } from 'lucide-react';
 import type { BlogPost, BlogPostInput, FaqItem } from '@/types/cms';
@@ -73,8 +74,32 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
     initialPost?.faqs?.length ? initialPost.faqs : []
   );
 
+  // SEO, Canonical, Robots, Open Graph & Article Schema Fields
+  const [metaTitle, setMetaTitle] = useState(initialPost?.metaTitle || '');
+  const [metaDescription, setMetaDescription] = useState(
+    initialPost?.metaDescription || ''
+  );
+  const [canonicalUrl, setCanonicalUrl] = useState(
+    initialPost?.canonicalUrl || ''
+  );
+  const [robotsTag, setRobotsTag] = useState(
+    initialPost?.robotsTag || 'index, follow'
+  );
+  const [ogTitle, setOgTitle] = useState(initialPost?.ogTitle || '');
+  const [ogDescription, setOgDescription] = useState(
+    initialPost?.ogDescription || ''
+  );
+  const [ogType, setOgType] = useState(initialPost?.ogType || 'article');
+  const [ogUrl, setOgUrl] = useState(initialPost?.ogUrl || '');
+  const [ogImage, setOgImage] = useState(initialPost?.ogImage || '');
+  const [ogImageAlt, setOgImageAlt] = useState(initialPost?.ogImageAlt || '');
+  const [articleSchemaJson, setArticleSchemaJson] = useState(
+    initialPost?.articleSchemaJson || ''
+  );
+
   const [previewMode, setPreviewMode] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
+  const [uploadingOg, setUploadingOg] = useState(false);
   const [uploadingInline, setUploadingInline] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -121,6 +146,24 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
     }
   };
 
+  const handleOgImageUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingOg(true);
+    setError('');
+    try {
+      const url = await uploadImageFile(file);
+      setOgImage(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'OG image upload failed');
+    } finally {
+      setUploadingOg(false);
+      e.target.value = '';
+    }
+  };
+
   const handleInlineImageUpload = async (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -131,7 +174,8 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
     try {
       const url = await uploadImageFile(file);
       setContentHtml(
-        (prev) => `${prev}\n<img src="${url}" alt="${title || 'Article visual'}" />\n`
+        (prev) =>
+          `${prev}\n<img src="${url}" alt="${title || 'Article visual'}" />\n`
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Image upload failed');
@@ -139,6 +183,52 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
       setUploadingInline(false);
       e.target.value = '';
     }
+  };
+
+  const handleGenerateSchemaTemplate = () => {
+    const effectiveSlug = (slug || slugifyClient(title) || 'article').trim();
+    const fullUrl =
+      canonicalUrl.trim() || `https://gateshield.pro/blog/${effectiveSlug}`;
+    const rawImg = ogImage.trim() || coverImage.trim();
+    const fullImg = rawImg
+      ? rawImg.startsWith('http')
+        ? rawImg
+        : `https://gateshield.pro${rawImg.startsWith('/') ? rawImg : `/${rawImg}`}`.replace(
+            / /g,
+            '%20'
+          )
+      : 'https://gateshield.pro/images/Home%20Page%20Banner.webp';
+
+    const template = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': fullUrl,
+      },
+      headline: title.trim() || 'Article Headline',
+      description:
+        metaDescription.trim() ||
+        excerpt.trim() ||
+        subtitle.trim() ||
+        'Article description',
+      image: [fullImg],
+      author: {
+        '@type': 'Organization',
+        name: authorName.trim() || 'GateShield',
+        url: 'https://gateshield.pro/',
+      },
+      publisher: {
+        '@type': 'Organization',
+        '@id': 'https://gateshield.pro/#organization',
+        name: 'GateShield',
+        url: 'https://gateshield.pro/',
+      },
+      datePublished: publishedAt || new Date().toISOString().slice(0, 10),
+      dateModified: new Date().toISOString().slice(0, 10),
+    };
+
+    setArticleSchemaJson(JSON.stringify(template, null, 2));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -174,6 +264,17 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
           answer: f.answer.trim(),
         }))
         .filter((f) => f.question && f.answer),
+      metaTitle: metaTitle.trim(),
+      metaDescription: metaDescription.trim(),
+      canonicalUrl: canonicalUrl.trim(),
+      robotsTag: robotsTag.trim() || 'index, follow',
+      ogTitle: ogTitle.trim(),
+      ogDescription: ogDescription.trim(),
+      ogType: ogType.trim() || 'article',
+      ogUrl: ogUrl.trim(),
+      ogImage: ogImage.trim(),
+      ogImageAlt: ogImageAlt.trim(),
+      articleSchemaJson: articleSchemaJson.trim(),
     };
 
     try {
@@ -206,6 +307,9 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
     }
   };
 
+  const effectiveSlugPreview =
+    slug || slugifyClient(title) || 'your-article-slug';
+
   return (
     <form onSubmit={handleSubmit} className="adm-editor-wrap">
       <div className="adm-editor-topbar">
@@ -228,7 +332,13 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
 
           <button type="submit" disabled={saving} className="adm-primary-btn">
             <Save size={15} />
-            <span>{saving ? 'Saving…' : initialPost ? 'Update Blog' : 'Publish Blog'}</span>
+            <span>
+              {saving
+                ? 'Saving…'
+                : initialPost
+                  ? 'Update Blog'
+                  : 'Publish Blog'}
+            </span>
           </button>
         </div>
       </div>
@@ -302,7 +412,9 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
         </div>
 
         <div className="adm-field">
-          <label>Hero Summary / Subtitle (Shown under H1 on single blog page)</label>
+          <label>
+            Hero Summary / Subtitle (Shown under H1 on single blog page)
+          </label>
           <textarea
             rows={2}
             value={subtitle}
@@ -407,7 +519,10 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
       {/* Card 3: Rich Article Content */}
       <div className="adm-section-card">
         <div className="adm-section-head-row">
-          <h3>3. Article Body Content (Auto-generates Table of Contents from H2 &amp; H3)</h3>
+          <h3>
+            3. Article Body Content (Auto-generates Table of Contents from H2
+            &amp; H3)
+          </h3>
           <button
             type="button"
             className="adm-small-btn"
@@ -448,7 +563,10 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
               <button
                 type="button"
                 onClick={() =>
-                  insertSnippet('<ul>\n  <li>', '</li>\n  <li>Second item</li>\n</ul>')
+                  insertSnippet(
+                    '<ul>\n  <li>',
+                    '</li>\n  <li>Second item</li>\n</ul>'
+                  )
                 }
               >
                 Bullet List
@@ -456,7 +574,10 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
               <button
                 type="button"
                 onClick={() =>
-                  insertSnippet('<ol>\n  <li>', '</li>\n  <li>Second step</li>\n</ol>')
+                  insertSnippet(
+                    '<ol>\n  <li>',
+                    '</li>\n  <li>Second step</li>\n</ol>'
+                  )
                 }
               >
                 Numbered List
@@ -620,6 +741,213 @@ export const BlogEditorForm: React.FC<BlogEditorFormProps> = ({
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Card 6: SEO, Canonical, Robots, Open Graph & Article Schema */}
+      <div className="adm-section-card">
+        <h3>6. SEO, Canonical, Robots, Open Graph &amp; Article Schema</h3>
+
+        <div className="adm-grid-2">
+          <div className="adm-field">
+            <label>SEO Meta Title (Defaults to Blog Title if empty)</label>
+            <input
+              type="text"
+              value={metaTitle}
+              onChange={(e) => setMetaTitle(e.target.value)}
+              placeholder={
+                title
+                  ? `${title} | GateShield Blog`
+                  : 'Custom SEO <title>...'
+              }
+            />
+          </div>
+
+          <div className="adm-field">
+            <label>Robots Meta Tag</label>
+            <input
+              type="text"
+              list="adm-robots-presets"
+              value={robotsTag}
+              onChange={(e) => setRobotsTag(e.target.value)}
+              placeholder="index, follow"
+            />
+            <datalist id="adm-robots-presets">
+              <option value="index, follow" />
+              <option value="index, follow, max-image-preview:large" />
+              <option value="noindex, nofollow" />
+              <option value="noindex, follow" />
+              <option value="index, nofollow" />
+            </datalist>
+          </div>
+        </div>
+
+        <div className="adm-field">
+          <label>SEO Meta Description (Defaults to Excerpt if empty)</label>
+          <textarea
+            rows={2}
+            value={metaDescription}
+            onChange={(e) => setMetaDescription(e.target.value)}
+            placeholder={
+              excerpt || '150–160 character search engine meta description...'
+            }
+          />
+        </div>
+
+        <div className="adm-field">
+          <label>Canonical URL</label>
+          <div className="adm-upload-row">
+            <input
+              type="url"
+              value={canonicalUrl}
+              onChange={(e) => setCanonicalUrl(e.target.value)}
+              placeholder={`https://gateshield.pro/blog/${effectiveSlugPreview}`}
+            />
+            <button
+              type="button"
+              className="adm-small-btn"
+              onClick={() =>
+                setCanonicalUrl(
+                  `https://gateshield.pro/blog/${effectiveSlugPreview}`
+                )
+              }
+            >
+              Auto-fill URL
+            </button>
+          </div>
+        </div>
+
+        <div
+          style={{
+            borderTop: '1px solid #e2e8f0',
+            paddingTop: '14px',
+            marginTop: '4px',
+          }}
+        >
+          <strong style={{ fontSize: '14px', color: '#0f172a' }}>
+            Open Graph Tags (Facebook / LinkedIn / WhatsApp / X)
+          </strong>
+        </div>
+
+        <div className="adm-grid-3">
+          <div className="adm-field">
+            <label>OG Title (og:title)</label>
+            <input
+              type="text"
+              value={ogTitle}
+              onChange={(e) => setOgTitle(e.target.value)}
+              placeholder={metaTitle || title || 'Defaults to Meta/Blog Title'}
+            />
+          </div>
+
+          <div className="adm-field">
+            <label>OG Type (og:type)</label>
+            <select
+              value={ogType}
+              onChange={(e) => setOgType(e.target.value)}
+              className="adm-status-select"
+              style={{ width: '100%' }}
+            >
+              <option value="article">article</option>
+              <option value="website">website</option>
+            </select>
+          </div>
+
+          <div className="adm-field">
+            <label>OG URL (og:url)</label>
+            <input
+              type="url"
+              value={ogUrl}
+              onChange={(e) => setOgUrl(e.target.value)}
+              placeholder={
+                canonicalUrl ||
+                `https://gateshield.pro/blog/${effectiveSlugPreview}`
+              }
+            />
+          </div>
+        </div>
+
+        <div className="adm-field">
+          <label>OG Description (og:description)</label>
+          <textarea
+            rows={2}
+            value={ogDescription}
+            onChange={(e) => setOgDescription(e.target.value)}
+            placeholder={
+              metaDescription ||
+              excerpt ||
+              'Defaults to Meta Description / Excerpt'
+            }
+          />
+        </div>
+
+        <div className="adm-grid-2">
+          <div className="adm-field">
+            <label>OG Image (og:image — Defaults to Cover Image)</label>
+            <div className="adm-upload-row">
+              <input
+                type="text"
+                value={ogImage}
+                onChange={(e) => setOgImage(e.target.value)}
+                placeholder={coverImage || '/api/uploads/...'}
+              />
+              <label className="adm-upload-btn">
+                <ImagePlus size={15} />
+                <span>{uploadingOg ? 'Uploading…' : 'Upload'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleOgImageUpload}
+                  hidden
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="adm-field">
+            <label>OG Image Alt (og:image:alt)</label>
+            <input
+              type="text"
+              value={ogImageAlt}
+              onChange={(e) => setOgImageAlt(e.target.value)}
+              placeholder={coverImageAlt || title || 'OG image description'}
+            />
+          </div>
+        </div>
+
+        <div
+          className="adm-section-head-row"
+          style={{
+            borderTop: '1px solid #e2e8f0',
+            paddingTop: '14px',
+            marginTop: '4px',
+          }}
+        >
+          <strong style={{ fontSize: '14px', color: '#0f172a' }}>
+            Article Schema (JSON-LD)
+          </strong>
+          <button
+            type="button"
+            className="adm-small-btn"
+            onClick={handleGenerateSchemaTemplate}
+          >
+            <Sparkles size={14} />
+            <span>Generate Article Schema Template</span>
+          </button>
+        </div>
+
+        <div className="adm-field">
+          <label>
+            Paste JSON-LD Object (or &lt;script
+            type=&quot;application/ld+json&quot;&gt;...&lt;/script&gt;)
+          </label>
+          <textarea
+            rows={12}
+            value={articleSchemaJson}
+            onChange={(e) => setArticleSchemaJson(e.target.value)}
+            className="adm-code-textarea"
+            placeholder={`{\n  "@context": "https://schema.org",\n  "@type": "Article",\n  "headline": "..."\n}`}
+          />
+        </div>
       </div>
     </form>
   );

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
+import { normalizeArticleSchemaInput } from '@/lib/blogSeoUtils';
 import { createBlogPost, listBlogPosts } from '@/lib/cmsDb';
 import type { BlogPostInput } from '@/types/cms';
 
@@ -18,9 +19,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  let body: Partial<BlogPostInput> | null = null;
+  let body: (Partial<BlogPostInput> & { articleSchema?: unknown }) | null =
+    null;
   try {
-    body = (await request.json()) as Partial<BlogPostInput>;
+    body = (await request.json()) as Partial<BlogPostInput> & {
+      articleSchema?: unknown;
+    };
   } catch {
     return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 400 });
   }
@@ -30,6 +34,13 @@ export async function POST(request: NextRequest) {
       { error: 'Blog title is required.' },
       { status: 400 }
     );
+  }
+
+  const schemaCheck = normalizeArticleSchemaInput(
+    body.articleSchemaJson ?? body.articleSchema
+  );
+  if (!schemaCheck.ok) {
+    return NextResponse.json({ error: schemaCheck.error }, { status: 400 });
   }
 
   const post = createBlogPost({
@@ -58,8 +69,21 @@ export async function POST(request: NextRequest) {
           }))
           .filter((f) => f.question && f.answer)
       : [],
+    metaTitle: String(body.metaTitle || ''),
+    metaDescription: String(body.metaDescription || ''),
+    canonicalUrl: String(body.canonicalUrl || ''),
+    robotsTag: String(body.robotsTag || 'index, follow'),
+    ogTitle: String(body.ogTitle || ''),
+    ogDescription: String(body.ogDescription || ''),
+    ogImage: String(body.ogImage || ''),
+    ogImageAlt: String(body.ogImageAlt || ''),
+    ogType: String(body.ogType || 'article'),
+    ogUrl: String(body.ogUrl || ''),
+    articleSchemaJson: schemaCheck.json,
     status: body.status === 'draft' ? 'draft' : 'published',
-    publishedAt: String(body.publishedAt || new Date().toISOString().slice(0, 10)),
+    publishedAt: String(
+      body.publishedAt || new Date().toISOString().slice(0, 10)
+    ),
   });
 
   return NextResponse.json({ ok: true, post }, { status: 201 });
