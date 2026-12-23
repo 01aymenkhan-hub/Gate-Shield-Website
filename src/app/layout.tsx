@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Sora } from 'next/font/google';
 import '@/styles/globals.css';
+import { CurrencyProvider } from '@/components/common/CurrencyProvider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -210,7 +211,9 @@ export default function RootLayout({
           />
         ))}
       </head>
-      <body>{children}</body>
+      <body>
+        <CurrencyProvider>{children}</CurrencyProvider>
+      </body>
     </html>
   );
 }

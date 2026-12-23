@@ -120,6 +120,9 @@ export const Footer: React.FC = () => {
                 </Link>
               );
             })}
+            <Link href="/visitor-management-system" className="footer-nav-link">
+              Visitor Management
+            </Link>
             <Link href="/blog" className="footer-nav-link">
               Blog
             </Link>

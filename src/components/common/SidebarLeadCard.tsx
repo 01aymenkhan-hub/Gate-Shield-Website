@@ -37,8 +37,12 @@ export const SidebarLeadCard: React.FC<SidebarLeadCardProps> = ({
     if (isSubmitting) return;
     setError('');
 
-    if (!fullName.trim() || !company.trim() || !email.trim() || !phone.trim()) {
-      setError('Please fill in all fields.');
+    if (!fullName.trim() || !company.trim() || !phone.trim()) {
+      setError('Please fill in all required fields.');
+      return;
+    }
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+      setError('Please enter a valid work email.');
       return;
     }
 
@@ -159,11 +163,10 @@ export const SidebarLeadCard: React.FC<SidebarLeadCardProps> = ({
           />
           <input
             type="email"
-            placeholder="Work Email *"
+            placeholder="Work Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="gs-sidebar-lead-input"
-            required
           />
 
           <button

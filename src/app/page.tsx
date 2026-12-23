@@ -11,7 +11,7 @@ import { PricingFold } from '@/components/folds/Fold7Pricing/PricingFold';
 import { IndustriesFold } from '@/components/folds/Fold8Industries/IndustriesFold';
 import { CtaFold } from '@/components/folds/Fold9Cta/CtaFold';
 import { ContactModalProvider } from '@/components/common/ContactModal';
-import { CurrencyProvider } from '@/components/common/CurrencyProvider';
+
 import { FloatingContactButtons } from '@/components/common/FloatingContactButtons';
 import { ScrollAnimations } from '@/components/common/ScrollAnimations';
 
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <CurrencyProvider>
+
       <ContactModalProvider>
       <ScrollAnimations />
       <Navbar />
@@ -103,6 +103,6 @@ export default function HomePage() {
       <Footer />
       <FloatingContactButtons />
       </ContactModalProvider>
-    </CurrencyProvider>
+
   );
 }

@@ -368,10 +368,14 @@ export async function sendLandingContactEmails(
           address: config.fromEmail,
         },
         to: config.recipientEmail,
-        replyTo: {
-          name: data.fullName,
-          address: data.email,
-        },
+        ...(data.email
+          ? {
+              replyTo: {
+                name: data.fullName,
+                address: data.email,
+              },
+            }
+          : {}),
         subject: notificationEmail.subject,
         html: notificationEmail.html,
         text: notificationEmail.text,
@@ -386,48 +390,52 @@ export async function sendLandingContactEmails(
     }
 
     if (!options.skipConfirmation) {
-      const domainCheck =
-        options.visitorDeliverability ??
-        (await verifyVisitorEmailDomain(data.email));
-
-      if (domainCheck.deliverable !== true) {
-        confirmationSkippedReason = domainCheck.reason;
+      if (!data.email) {
+        confirmationSkippedReason = 'no_email_provided';
       } else {
-        try {
-          const confirmationEmail = buildVisitorConfirmationEmail(
-            data,
-            submittedAt
-          );
-          const confirmInfo = await transporter.sendMail({
-            from: {
-              name: config.fromName,
-              address: config.fromEmail,
-            },
-            to: {
-              name: data.fullName,
-              address: data.email,
-            },
-            replyTo: {
-              name: config.fromName,
-              address: config.recipientEmail,
-            },
-            subject: confirmationEmail.subject,
-            html: confirmationEmail.html,
-            text: confirmationEmail.text,
-          });
+        const domainCheck =
+          options.visitorDeliverability ??
+          (await verifyVisitorEmailDomain(data.email));
 
-          if (confirmInfo.accepted && confirmInfo.accepted.length > 0) {
-            confirmationSent = true;
-            confirmationMessageId = confirmInfo.messageId;
-          } else {
-            confirmationSkippedReason = 'smtp_recipient_not_accepted';
+        if (domainCheck.deliverable !== true) {
+          confirmationSkippedReason = domainCheck.reason;
+        } else {
+          try {
+            const confirmationEmail = buildVisitorConfirmationEmail(
+              data,
+              submittedAt
+            );
+            const confirmInfo = await transporter.sendMail({
+              from: {
+                name: config.fromName,
+                address: config.fromEmail,
+              },
+              to: {
+                name: data.fullName,
+                address: data.email,
+              },
+              replyTo: {
+                name: config.fromName,
+                address: config.recipientEmail,
+              },
+              subject: confirmationEmail.subject,
+              html: confirmationEmail.html,
+              text: confirmationEmail.text,
+            });
+
+            if (confirmInfo.accepted && confirmInfo.accepted.length > 0) {
+              confirmationSent = true;
+              confirmationMessageId = confirmInfo.messageId;
+            } else {
+              confirmationSkippedReason = 'smtp_recipient_not_accepted';
+            }
+          } catch (confirmErr) {
+            const classified = classifySmtpError(confirmErr);
+            console.warn(
+              `[ContactMailer] Notification delivered, but confirmation email skipped (${classified.category}).`
+            );
+            confirmationSkippedReason = classified.category;
           }
-        } catch (confirmErr) {
-          const classified = classifySmtpError(confirmErr);
-          console.warn(
-            `[ContactMailer] Notification delivered, but confirmation email skipped (${classified.category}).`
-          );
-          confirmationSkippedReason = classified.category;
         }
       }
     }

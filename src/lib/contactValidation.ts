@@ -144,7 +144,7 @@ export function validateContactSubmission(rawBody: unknown): ValidationResult {
     fieldErrors.company = 'Company / Facility name is required.';
   }
 
-  if (!email || !isValidEmailAddress(email)) {
+  if (email && !isValidEmailAddress(email)) {
     fieldErrors.email = 'Please enter a valid work email address.';
   }
 

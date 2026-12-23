@@ -103,9 +103,206 @@
   white-space: nowrap;
 }
 
-.navbar-link:hover {
+.navbar-link:hover,
+.navbar-link.active {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.14);
+}
+
+/* Products Mega Dropdown */
+.navbar-products-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navbar-products-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.navbar-products-trigger.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.navbar-products-chevron {
+  transition: transform var(--transition-fast);
+  opacity: 0.78;
+}
+
+.navbar-products-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.navbar-products-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -14px;
+  width: 600px;
+  padding: 14px;
+  background: rgba(14, 23, 38, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+  z-index: 1200;
+}
+
+.navbar-products-menu::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+.navbar-products-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 8px 12px 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-products-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.navbar-products-overview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+  transition: color var(--transition-fast);
+}
+
+.navbar-products-overview-link:hover {
+  color: #7dd3fc;
+}
+
+.navbar-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.navbar-product-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  text-decoration: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.navbar-product-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-product-item.active {
+  background: rgba(58, 87, 161, 0.28);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.navbar-product-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  background: rgba(58, 87, 161, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #7dd3fc;
+  margin-top: 1px;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.navbar-product-item:hover .navbar-product-icon,
+.navbar-product-item.active .navbar-product-icon {
+  background: var(--brand-primary);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.navbar-product-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.navbar-product-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.navbar-product-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.navbar-product-arrow {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.35);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.navbar-product-item:hover .navbar-product-arrow,
+.navbar-product-item.active .navbar-product-arrow {
+  color: #38bdf8;
+  transform: translate(1px, -1px);
+}
+
+.navbar-product-desc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.62);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.navbar-product-item--cta {
+  text-align: left;
+  cursor: pointer;
+  background: rgba(58, 87, 161, 0.16);
+  border-color: rgba(56, 189, 248, 0.24);
+}
+
+.navbar-product-item--cta:hover {
+  background: rgba(58, 87, 161, 0.3);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.navbar-product-icon--cta {
+  background: var(--brand-primary);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
 }
 
 /* Right Side CTA Actions */
@@ -290,7 +487,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .navbar-pill-menu {
     display: none;
   }
@@ -384,6 +581,80 @@
   padding: 10px 16px;
   font-size: 15px;
   border-radius: var(--radius-sm);
+}
+
+/* Mobile Products Accordion */
+.navbar-drawer-products {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar-drawer-products-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navbar-drawer-products-toggle.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-drawer-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0 6px 10px;
+  margin-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.navbar-drawer-product-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.navbar-drawer-product-link:hover,
+.navbar-drawer-product-link.active {
+  background: rgba(58, 87, 161, 0.3);
+  color: #ffffff;
+}
+
+.navbar-drawer-product-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-xs);
+  background: rgba(58, 87, 161, 0.25);
+  color: #7dd3fc;
+  flex-shrink: 0;
+}
+
+.navbar-drawer-product-link.active .navbar-drawer-product-icon {
+  background: var(--brand-primary);
+  color: #ffffff;
+}
+
+.navbar-drawer-product-title {
+  flex: 1;
+}
+
+.navbar-drawer-product-arrow {
+  opacity: 0.55;
+  flex-shrink: 0;
 }
 
 @media (max-width: 440px) {
