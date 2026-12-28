@@ -12,6 +12,8 @@
 @import './blog.css';
 @import './case-studies.css';
 @import './admin.css';
+@import './product-pages.css';
+@import './pricing-page.css';
 
 *, *::before, *::after {
   box-sizing: border-box;

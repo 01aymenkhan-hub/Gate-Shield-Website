@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useContactModal } from '@/components/common/ContactModal';
 import {
   Users,
@@ -30,6 +31,7 @@ interface ModuleConfig {
   badge: string;
   icon: React.ReactNode;
   dashboardImage?: string;
+  detailHref?: string;
   pillTop: { title: string; sub: string };
   pillBottom: { title: string; sub: string };
   screenTitle: string;
@@ -59,6 +61,7 @@ export const ModulesFold: React.FC = () => {
       badge: 'VISITOR CHECK-IN SUITE',
       icon: <Users size={20} />,
       dashboardImage: '/images/Visitor Management.webp',
+      detailHref: '/visitor-management-system',
       pillTop: {
         title: 'ID Scanned',
         sub: 'Details filled in automatically',
@@ -107,6 +110,7 @@ export const ModulesFold: React.FC = () => {
       badge: 'MEETING ROOMS',
       icon: <Calendar size={20} />,
       dashboardImage: '/images/Meeting Room Management.webp',
+      detailHref: '/meeting-room-management',
       pillTop: {
         title: 'Room Booked',
         sub: 'Room booking for hosts',
@@ -155,6 +159,7 @@ export const ModulesFold: React.FC = () => {
       badge: 'PARCEL MANAGEMENT',
       icon: <Package size={20} />,
       dashboardImage: '/images/Mailroom Management.webp',
+      detailHref: '/mail-management-system',
       pillTop: {
         title: 'Parcel Received',
         sub: 'Photo taken at the gate',
@@ -203,6 +208,7 @@ export const ModulesFold: React.FC = () => {
       badge: 'EMPLOYEE PORTAL',
       icon: <Clock size={20} />,
       dashboardImage: '/images/Employee Management.webp',
+      detailHref: '/employee-management-system',
       pillTop: {
         title: 'Account Approved',
         sub: 'Ready to invite guests',
@@ -251,6 +257,7 @@ export const ModulesFold: React.FC = () => {
       badge: 'CARGO & LOGISTICS',
       icon: <Layers size={20} />,
       dashboardImage: '/images/Warehouse Management.webp',
+      detailHref: '/warehouse-gate-management',
       pillTop: {
         title: 'Truck at Gate',
         sub: 'Vehicle number logged',
@@ -299,6 +306,7 @@ export const ModulesFold: React.FC = () => {
       badge: 'CONTRACTOR LOG',
       icon: <ShieldCheck size={20} />,
       dashboardImage: '/images/Contrators & Labor.webp',
+      detailHref: '/contractor-management-system',
       pillTop: {
         title: 'Crew Checked In',
         sub: 'Every worker on record',
@@ -347,6 +355,7 @@ export const ModulesFold: React.FC = () => {
       badge: 'VIP FAST CHECK-IN',
       icon: <Crown size={20} />,
       dashboardImage: '/images/VIP Guest Management.webp',
+      detailHref: '/vip-guest-management',
       pillTop: {
         title: 'VIP Expected',
         sub: 'Arrival time and vehicle saved',
@@ -526,14 +535,30 @@ export const ModulesFold: React.FC = () => {
                 <p className="module-full-desc">{currentModule.fullDesc}</p>
               </div>
 
-              <button
-                type="button"
-                onClick={openModal}
-                className="module-action-link"
-              >
-                <span>Request Module Demo</span>
-                <ArrowRight size={14} />
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+                {currentModule.detailHref && (
+                  <Link
+                    href={currentModule.detailHref}
+                    className="module-action-link"
+                    style={{
+                      background: 'transparent',
+                      color: '#3a57a1',
+                      border: '1px solid rgba(58, 87, 161, 0.35)',
+                    }}
+                  >
+                    <span>Explore Full Page</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={openModal}
+                  className="module-action-link"
+                >
+                  <span>Request Module Demo</span>
+                  <ArrowRight size={14} />
+                </button>
+              </div>
             </div>
           </div>
         </div>

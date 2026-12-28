@@ -127,7 +127,9 @@ export function buildContactNotificationEmail(
     { label: 'Company / Facility', valueHtml: safeCompany },
     {
       label: 'Work Email',
-      valueHtml: `<a href="mailto:${safeEmail}" style="color:#354F96;text-decoration:underline;font-weight:600;">${safeEmail}</a>`,
+      valueHtml: data.email
+        ? `<a href="mailto:${safeEmail}" style="color:#354F96;text-decoration:underline;font-weight:600;">${safeEmail}</a>`
+        : '<span style="color:#64748b;">Not provided</span>',
     },
     {
       label: 'Phone / WhatsApp',
@@ -169,9 +171,15 @@ export function buildContactNotificationEmail(
               <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td style="border-radius:999px;background-color:#354F96;">
-                    <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: ${NOTIFICATION_EMAIL_SUBJECT}`)}" style="display:inline-block;padding:12px 24px;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;">
+                    ${
+                      data.email
+                        ? `<a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: ${NOTIFICATION_EMAIL_SUBJECT}`)}" style="display:inline-block;padding:12px 24px;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;">
                       ${replyLabel}
-                    </a>
+                    </a>`
+                        : `<a href="tel:${safePhoneHref}" style="display:inline-block;padding:12px 24px;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;">
+                      ${data.fullName ? `Call ${safeFullName}` : 'Call Visitor'}
+                    </a>`
+                    }
                   </td>
                 </tr>
               </table>
@@ -189,7 +197,7 @@ export function buildContactNotificationEmail(
     '================================',
     `Full Name:          ${data.fullName}`,
     `Company / Facility: ${data.company}`,
-    `Work Email:         ${data.email}`,
+    `Work Email:         ${data.email || 'Not provided'}`,
     `Phone / WhatsApp:   ${data.phone}`,
     ...(data.facilityType ? [`Facility Type:      ${data.facilityType}`] : []),
     `Submitted On:       ${pktFormatted} (${utcIso})`,

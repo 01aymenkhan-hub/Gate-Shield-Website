@@ -97,22 +97,26 @@ export async function POST(request: NextRequest) {
 
   const data = validation.data;
 
-  const emailLimit = checkEmailRateLimit(data.email);
-  if (!emailLimit.allowed) {
-    return NextResponse.json(
-      {
-        error:
-          'Multiple inquiries were recently submitted for this email. Please wait a few minutes before trying again.',
-      },
-      {
-        status: 429,
-        headers: { 'Retry-After': String(emailLimit.retryAfterSeconds) },
-      }
-    );
+  if (data.email) {
+    const emailLimit = checkEmailRateLimit(data.email);
+    if (!emailLimit.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            'Multiple inquiries were recently submitted for this email. Please wait a few minutes before trying again.',
+        },
+        {
+          status: 429,
+          headers: { 'Retry-After': String(emailLimit.retryAfterSeconds) },
+        }
+      );
+    }
   }
 
-  const visitorDeliverability = await verifyVisitorEmailDomain(data.email);
-  if (visitorDeliverability.deliverable === false) {
+  const visitorDeliverability = data.email
+    ? await verifyVisitorEmailDomain(data.email)
+    : undefined;
+  if (visitorDeliverability && visitorDeliverability.deliverable === false) {
     return NextResponse.json(
       {
         error:
@@ -171,7 +175,7 @@ export async function POST(request: NextRequest) {
     try {
       const delivery = await sendLandingContactEmails(data, inquiryDate, {
         skipNotification: inquiry.notification_sent === 1,
-        skipConfirmation: inquiry.confirmation_sent === 1,
+        skipConfirmation: !data.email || inquiry.confirmation_sent === 1,
         visitorDeliverability,
       });
 

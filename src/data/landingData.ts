@@ -12,7 +12,7 @@ export const landingData: LandingPageData = {
       { label: 'Modules', href: '#modules' },
       { label: 'Features', href: '#features' },
       { label: 'How It Works', href: '#how-it-works' },
-      { label: 'Pricing', href: '#pricing' },
+      { label: 'Pricing', href: '/pricing' },
       { label: 'Industries', href: '#industries' },
     ],
     ctaContact: {

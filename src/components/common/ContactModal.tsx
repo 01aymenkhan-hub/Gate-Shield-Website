@@ -175,9 +175,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   const validate = (): boolean => {
     const errs: Record<string, string> = {};
     if (!form.fullName.trim()) errs.fullName = 'Full name is required';
-    if (!form.email.trim()) {
-      errs.email = 'Work email is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
       errs.email = 'Please enter a valid work email';
     }
     if (!form.phone.trim()) {
@@ -289,7 +287,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               Thank you, <strong>{form.fullName}</strong>. Your request for{' '}
               <strong>{form.company}</strong> has been logged. Our workplace security consultant will contact you on{' '}
               <strong>{form.phone}</strong> shortly.
-              {confirmationSent && (
+              {confirmationSent && form.email.trim() && (
                 <> A confirmation email has also been sent to <strong>{form.email}</strong>.</>
               )}
             </p>
@@ -386,7 +384,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 <div className="modal-field-group">
                   <label className="modal-field-label">
                     <Mail size={13} />
-                    <span>Work Email *</span>
+                    <span>Work Email</span>
                   </label>
                   <input
                     type="email"
