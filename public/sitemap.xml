@@ -1,7 +1,94 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://gateshield.pro/</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
+
+    <!-- Homepage -->
+    <url>
+        <loc>https://gateshield.pro/</loc>
+        <priority>1.0</priority>
+    </url>
+
+    <!-- Main Service Pages -->
+    <url>
+        <loc>https://gateshield.pro/visitor-management-system</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/mail-management-system</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/warehouse-gate-management</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/vip-guest-management</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/meeting-room-management</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/employee-management-system</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/contractor-management-system</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- Pricing -->
+    <url>
+        <loc>https://gateshield.pro/pricing</loc>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Case Studies -->
+    <url>
+        <loc>https://gateshield.pro/case-studies</loc>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Blog Listing -->
+    <url>
+        <loc>https://gateshield.pro/blog</loc>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Blog Articles -->
+    <url>
+        <loc>https://gateshield.pro/blog/visitor-management-system-price-pakistan</loc>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/blog/pak-id-digital-id-gate-policy</loc>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/blog/warehouse-gate-management-system-guide-for-pakistani-warehouses</loc>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/blog/paper-vs-digital-visitor-register</loc>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/blog/cnic-scanner-visitor-management</loc>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://gateshield.pro/blog/visitor-management-system-pakistan-guide</loc>
+        <priority>0.6</priority>
+    </url>
+
 </urlset>
