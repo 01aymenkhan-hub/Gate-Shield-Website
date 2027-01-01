@@ -5,9 +5,9 @@ export const warehouseGateData: ProductPageConfig = {
   slug: 'warehouse-gate-management',
   breadcrumbLabel: 'Warehouse Gate Management',
   seo: {
-    title: 'Warehouse Gate Management — Vehicles, Cargo & Delivery Logs | GateShield',
+    title: 'Best Warehouse Gate Management Systems (WMS) In Pakistan',
     description:
-      'Digitize warehouse and factory cargo gates with GateShield. Track delivery vehicles, scan driver CNICs, capture incoming & outgoing gate pass documents, and export live logs.',
+      'Manage cargo and vehicle tracking with the GateShield warehouse gate management system in Pakistan. Simplify digital operations with smart software solutions.',
     ogImage: '/images/Warehouse Management.webp',
     ogAlt: 'GateShield Cargo and Logistics Warehouse Gate Management Dashboard',
     featureList:

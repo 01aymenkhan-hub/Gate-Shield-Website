@@ -5,9 +5,9 @@ export const vipGuestData: ProductPageConfig = {
   slug: 'vip-guest-management',
   breadcrumbLabel: 'VIP Guest Management',
   seo: {
-    title: 'VIP Guest Management — Pre-Registered Fast-Track Gate Entry | GateShield',
+    title: 'Digital VIP Guest Management System in Pakistan',
     description:
-      'Deliver a zero-wait executive arrival with GateShield VIP Guest Management. Pre-register VIPs with vehicle numbers, alert all operator gates automatically, and issue direct gate passes.',
+      'GateShield VIP management system in Pakistan. Use our software to pre-register VIPs, notify security, manage guest details and enable fast-track visitor entry.',
     ogImage: '/images/VIP Guest Management.webp',
     ogAlt: 'GateShield VIP Guest List with No Visitor Card Required and Direct Gate Pass check-in',
     featureList:

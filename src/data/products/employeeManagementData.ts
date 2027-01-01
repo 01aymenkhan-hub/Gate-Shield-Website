@@ -5,9 +5,9 @@ export const employeeManagementData: ProductPageConfig = {
   slug: 'employee-management-system',
   breadcrumbLabel: 'Employee Management System',
   seo: {
-    title: 'Employee Management System — Portal, Guest Invites & Approvals | GateShield',
+    title: 'Best Employee Management System In Pakistan | GateShield',
     description:
-      'Manage employee portal onboarding, department HODs, visitor pre-approvals, guest invitations, and role-based access in one unified GateShield Employee Management System.',
+      'Manage employee records, staff onboarding, approvals, and visitor tracking with GateShield Employee Management Software, built for businesses across Pakistan.',
     ogImage: '/images/Employee Management.webp',
     ogAlt: 'GateShield Employee Management and Request Approval Dashboard',
     featureList:

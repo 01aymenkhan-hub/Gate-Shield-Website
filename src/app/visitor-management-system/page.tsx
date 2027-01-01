@@ -5,9 +5,9 @@ import { visitorManagementData } from '@/data/visitorManagementData';
 
 const PAGE_URL = 'https://gateshield.pro/visitor-management-system';
 const PAGE_TITLE =
-  'Visitor Management System for Offices & Workplaces | GateShield';
+  'Visitor Management Software System in Pakistan | GateShield';
 const PAGE_DESCRIPTION =
-  'Replace paper registers with GateShield visitor management software. Scan CNICs and IDs in 30 seconds, issue QR badges, notify hosts, and monitor real-time gate occupancy.';
+  'Best Visitor Management Software in Pakistan for offices, factories & hospitals. Manage visitor registration, CNIC verification and secure entry with GateShield.';
 const OG_IMAGE = 'https://gateshield.pro/images/vms/dashboard-dark.webp';
 
 export const metadata: Metadata = {

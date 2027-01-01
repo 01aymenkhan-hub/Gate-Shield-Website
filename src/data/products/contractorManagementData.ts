@@ -5,9 +5,9 @@ export const contractorManagementData: ProductPageConfig = {
   slug: 'contractor-management-system',
   breadcrumbLabel: 'Contractor Management System',
   seo: {
-    title: 'Contractor Management System — Crew Tracking & Gate Compliance | GateShield',
+    title: 'Best Contractor Management System Software In Pakistan',
     description:
-      'Track maintenance crews, construction teams, and temporary labor cleanly with GateShield Contractor Management System. Scan CNICs, issue contractor passes, and monitor live on-site headcounts.',
+      'GateShield contractor management software in Pakistan helps verify worker IDs, manage contractor passes, track on-site workers and monitor entry and exit.',
     ogImage: '/images/modules/contractors-labor.webp',
     ogAlt: 'GateShield Contractors and Labor Management Dashboard with live INSIDE status tracking',
     featureList:

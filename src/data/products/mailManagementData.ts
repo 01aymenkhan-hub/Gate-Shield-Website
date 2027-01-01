@@ -5,9 +5,9 @@ export const mailManagementData: ProductPageConfig = {
   slug: 'mail-management-system',
   breadcrumbLabel: 'Mail Management System',
   seo: {
-    title: 'Mail Management System — Digital Parcel & Courier Tracking | GateShield',
+    title: 'Digital Mailroom & Parcel Management System in Pakistan',
     description:
-      'Log, photograph, notify recipients, and track every incoming and outgoing parcel across every gate and location with GateShield Mail Management System.',
+      'Discover the best mailroom management system in Pakistan with GateShield digital tracking software to simplify package management and delivery tracking today.',
     ogImage: '/images/Mailroom Management.webp',
     ogAlt: 'GateShield Parcel Tracker and Mail Management System Dashboard',
     featureList:

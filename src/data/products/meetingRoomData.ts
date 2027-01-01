@@ -5,9 +5,9 @@ export const meetingRoomData: ProductPageConfig = {
   slug: 'meeting-room-management',
   breadcrumbLabel: 'Meeting Room Management',
   seo: {
-    title: 'Meeting Room Management & Catering Booking Software | GateShield',
+    title: 'Meeting Room Management System in Pakistan | GateShield',
     description:
-      'Book meeting rooms in seconds, coordinate catering & refreshments, prevent double-bookings, and connect guest check-ins directly to scheduled rooms with GateShield.',
+      'Upgrade your Pakistan workspace with GateShield digital booking software system for meeting room reservations, automated scheduling, and real-time availability.',
     ogImage: '/images/Meeting Room Management.webp',
     ogAlt: 'GateShield Meeting Room Management and Scheduling Dashboard',
     featureList:
